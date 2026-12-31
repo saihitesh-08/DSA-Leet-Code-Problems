@@ -1,0 +1,27 @@
+class Solution {
+    public int minimizedMaximum(int n, int[] quantities) {
+        int left = 1;
+        int right = 0;
+
+        for (int quantity : quantities) {
+            right = Math.max(right, quantity);
+        }
+
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            int stores = 0;
+
+            for (int quantity : quantities) {
+                stores += (quantity + mid - 1) / mid;
+            }
+
+            if (stores <= n) {
+                right = mid;
+            } else {
+                left = mid + 1;
+            }
+        }
+
+        return left;
+    }
+}
